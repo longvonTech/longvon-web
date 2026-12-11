@@ -57,7 +57,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // 知识库文章（动态）
   try {
     for (let page = 1; page <= MAX_PAGES; page++) {
-      const { items, total } = await listArticles({ page });
+      const { items, total } = await listArticles({ page, pageSize: PAGE_SIZE });
       for (const article of items) {
         entries.push({
           url: `${siteUrl}/knowledge/${article.slug}`,

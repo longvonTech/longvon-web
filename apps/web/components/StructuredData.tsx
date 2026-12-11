@@ -492,9 +492,10 @@ export const RING1C_FAQS_EN: FaqItem[] = [
 ];
 
 /**
- * Ring1 regulatory status — classification determination only, NOT a marketed medical device.
- * Facts: Guangdong MPA classification determination notice (N20246104 / 20241009022).
- * Compliance: do not assert a registration certificate number; registration in progress.
+ * Ring1 regulatory status — classification determination + registration application accepted.
+ * Facts: Guangdong MPA classification notice (N20246104 / 20241009022) and
+ * registration acceptance receipt (0010600120260087, filed 2026-01-26).
+ * Compliance: do not assert a registration certificate number or approval; acceptance ≠ approval.
  */
 export function Ring1RegulatorySchema() {
   const data = {
@@ -502,13 +503,15 @@ export function Ring1RegulatorySchema() {
     '@type': 'Product',
     name: '睡眠呼吸监测仪（Ring1 / V19 系列）',
     alternateName: 'Sleep Apnea Monitor (Ring1)',
-    category: 'Class II medical device — classification determination completed, registration in progress',
+    category: 'Class II medical device — classification determined; registration application accepted, under review',
     manufacturer: { '@type': 'Organization', '@id': orgId(), name: ORG_NAME },
     additionalProperty: [
       { '@type': 'PropertyValue', name: '分类编码', value: '07-09-03' },
       { '@type': 'PropertyValue', name: '分类界定受理号', value: 'N20246104' },
       { '@type': 'PropertyValue', name: '分类界定告知号', value: '20241009022' },
       { '@type': 'PropertyValue', name: '分类界定机构', value: '广东省药品监督管理局' },
+      { '@type': 'PropertyValue', name: '注册受理号', value: '0010600120260087' },
+      { '@type': 'PropertyValue', name: '注册申请受理日期', value: '2026-01-26' },
       {
         '@type': 'PropertyValue',
         name: '预期用途',
@@ -517,7 +520,7 @@ export function Ring1RegulatorySchema() {
       {
         '@type': 'PropertyValue',
         name: '注册状态',
-        value: '分类界定已完成，注册流程推进中，尚未取得注册证，最终以监管机构批准为准',
+        value: '分类界定已完成，第二类医疗器械注册证核发申请已获受理并处于注册审评流程中，尚未取得注册证，最终以监管机构批准为准',
       },
     ],
   };

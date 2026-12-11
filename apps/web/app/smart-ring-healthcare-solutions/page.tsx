@@ -3,6 +3,7 @@ import { RAW_PPG_COPY, rawPpgSectionPath } from '../../lib/raw-ppg';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { GeoPageLayout, h2, p, ul } from '../../components/GeoPageLayout';
+import { Ring1RegulatorySchema } from '../../components/StructuredData';
 import { getSiteUrl } from '../../lib/site';
 import { geoAlternates, geoPath } from '../../lib/geo';
 import {
@@ -73,6 +74,7 @@ export default function SmartRingHealthcareSolutionsPage() {
       lead={`${IDENTITY_ZH} ${POSITIONING_ZH} ${BRAND_LINE_ZH}`}
       faqs={FAQS}
     >
+      <Ring1RegulatorySchema />
       <h2 style={h2}>面向医疗健康买方的能力</h2>
       <p style={p}>
         龙汾科技（LONGVON）可为医疗健康企业、数字健康企业提供智能戒指 OEM/ODM、智能戒指定制开发与相关技术方案。

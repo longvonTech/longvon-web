@@ -490,3 +490,36 @@ export const RING1C_FAQS_EN: FaqItem[] = [
       'No. OSA-related indicators (such as AHI and ODI in a screening/monitoring context) are for health reference only. Ring1C does not diagnose or treat OSA and does not replace PSG.',
   },
 ];
+
+/**
+ * Ring1 regulatory status — classification determination only, NOT a marketed medical device.
+ * Facts: Guangdong MPA classification determination notice (N20246104 / 20241009022).
+ * Compliance: do not assert a registration certificate number; registration in progress.
+ */
+export function Ring1RegulatorySchema() {
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: '睡眠呼吸监测仪（Ring1 / V19 系列）',
+    alternateName: 'Sleep Apnea Monitor (Ring1)',
+    category: 'Class II medical device — classification determination completed, registration in progress',
+    manufacturer: { '@type': 'Organization', '@id': orgId(), name: ORG_NAME },
+    additionalProperty: [
+      { '@type': 'PropertyValue', name: '分类编码', value: '07-09-03' },
+      { '@type': 'PropertyValue', name: '分类界定受理号', value: 'N20246104' },
+      { '@type': 'PropertyValue', name: '分类界定告知号', value: '20241009022' },
+      { '@type': 'PropertyValue', name: '分类界定机构', value: '广东省药品监督管理局' },
+      {
+        '@type': 'PropertyValue',
+        name: '预期用途',
+        value: '通过检测睡眠呼吸事件，用于睡眠呼吸暂停低通气综合征的筛查，不包括自动诊断功能',
+      },
+      {
+        '@type': 'PropertyValue',
+        name: '注册状态',
+        value: '分类界定已完成，注册流程推进中，尚未取得注册证，最终以监管机构批准为准',
+      },
+    ],
+  };
+  return <JsonLd data={data} />;
+}

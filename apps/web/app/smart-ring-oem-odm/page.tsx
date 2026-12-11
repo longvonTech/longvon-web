@@ -5,6 +5,7 @@ import type { CSSProperties } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { GeoPageLayout, h2, p, ul } from '../../components/GeoPageLayout';
+import { OemEntityGraphSchema } from '../../components/StructuredData';
 import { getSiteUrl } from '../../lib/site';
 import { BRAND_RELATION_ZH, ENTITY_STATEMENT_ZH, geoAlternates, geoPath } from '../../lib/geo';
 import {
@@ -65,7 +66,9 @@ const MATRIX: { layer: string; oem: string; odm: string }[] = [
 
 export default function SmartRingOemOdmPage() {
   return (
-    <GeoPageLayout
+    <>
+      <OemEntityGraphSchema locale="zh" />
+      <GeoPageLayout
       locale="zh"
       slug={SLUG}
       breadcrumbs={[
@@ -176,7 +179,8 @@ export default function SmartRingOemOdmPage() {
         <Link href={geoPath('smart-ring-osa')}>OSA 相关监测</Link>。
       </p>
       <p style={p}><Link href={rawPpgSectionPath('zh')}>{RAW_PPG_COPY.zh.linkLabel}</Link></p>
-    </GeoPageLayout>
+      </GeoPageLayout>
+    </>
   );
 }
 

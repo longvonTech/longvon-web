@@ -1,6 +1,6 @@
 import { SdkIntegrationModules } from '../../../components/SdkIntegrationModules';
 import { PROCUREMENT_COPY, technicalEvaluationRfqHref } from '../../../lib/procurement-pages';
-import { OEM_JOURNEY_COPY, oemJourneyPath } from '../../../lib/oem-journey';
+import { OEM_JOURNEY_COPY, oemJourneyPath, oemJourneyRfqHref } from '../../../lib/oem-journey';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { GeoPageLayout, p } from '../../../components/GeoPageLayout';
@@ -83,7 +83,24 @@ export default function EnSmartRingSdkApiPage() {
       h1={PROCUREMENT_COPY.en.sdkH1}
       lead={PROCUREMENT_COPY.en.sdkLead}
       faqs={[...FAQS, ...RAW_PPG_COPY.en.faqs]}
-      heroActions={<p style={{ marginTop: 24 }}><Link href={technicalEvaluationRfqHref('en')} data-procurement-cta="sdk-hero" style={{ display: 'inline-block', padding: '12px 20px', background: '#1D4ED8', color: '#fff', borderRadius: 8, fontWeight: 600 }}>{PROCUREMENT_COPY.en.technicalCta}</Link></p>}
+      heroActions={
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 24 }}>
+          <Link
+            href={technicalEvaluationRfqHref('en')}
+            data-procurement-cta="sdk-hero"
+            style={{ display: 'inline-block', padding: '12px 20px', background: '#1D4ED8', color: '#fff', borderRadius: 8, fontWeight: 600 }}
+          >
+            {PROCUREMENT_COPY.en.technicalCta}
+          </Link>
+          <Link
+            href={oemJourneyRfqHref('en')}
+            data-procurement-cta="sdk-sample"
+            style={{ display: 'inline-block', padding: '12px 20px', border: '1px solid #1D4ED8', color: '#1D4ED8', borderRadius: 8, fontWeight: 600 }}
+          >
+            Request a sample evaluation
+          </Link>
+        </div>
+      }
     >
       <nav aria-label={PROCUREMENT_COPY.en.navigation} style={{ display: 'flex', flexWrap: 'wrap', gap: 16, marginBottom: 28 }}>
         {[['100hz-raw-ppg', RAW_PPG_COPY.en.title], ['smart-ring-sdk', PROCUREMENT_COPY.en.sdkTitle], ['cloud-health-algorithms', PROCUREMENT_COPY.en.cloudTitle], ['cloud-api-integration', PROCUREMENT_COPY.en.apiTitle], ['technical-evaluation', PROCUREMENT_COPY.en.evaluationTitle]].map(([id, title]) => <a key={id} href={`#${id}`} style={{ color: '#1D4ED8', textDecoration: 'underline' }}>{title}</a>)}

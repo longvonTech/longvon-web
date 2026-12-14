@@ -225,6 +225,7 @@ export function OemRfqForm({ locale = 'zh' }: Props) {
   const t = copy[locale];
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const quickSample = locale === 'en' && searchParams.get('keyword') === 'odm-sample-evaluation' && searchParams.get('sample') === 'quick';
 
   const [contactName, setContactName] = useState('');
   const [companyName, setCompanyName] = useState('');
@@ -274,7 +275,7 @@ export function OemRfqForm({ locale = 'zh' }: Props) {
     setErrorMessage('');
     setFieldError('');
 
-    if (!contactName.trim() || !companyName.trim() || !phone.trim() || !projectType || !productInterest || !projectStage) {
+    if (!contactName.trim() || (!quickSample && !companyName.trim()) || !phone.trim() || (!quickSample && (!projectType || !productInterest || !projectStage))) {
       setFieldError(t.requiredMissing);
       return;
     }
@@ -296,8 +297,8 @@ export function OemRfqForm({ locale = 'zh' }: Props) {
       'Sample / Pilot / Annual Forecast': quantityPlan.trim(),
       'Project Type': projectType,
       'Product Interest': productInterest,
-      'Project Stage': projectStage,
-      'Estimated Initial Quantity': quantity,
+      'Project Stage': quickSample ? 'Prototype / Sample Evaluation' : projectStage,
+      'Estimated Initial Quantity': quickSample ? 'Sample / Evaluation' : quantity,
       Capabilities: capabilities.join('; '),
       'Target Market': market,
       Timeline: timeline,
@@ -313,7 +314,7 @@ export function OemRfqForm({ locale = 'zh' }: Props) {
     try {
       const attr = readLeadAttribution(pathname);
       await submitPartnerLead({
-        companyName: companyName.trim(),
+        companyName: companyName.trim() || undefined,
         contactName: contactName.trim(),
         phone: normalizeLeadPhone(phone),
         email: email.trim(),
@@ -365,8 +366,8 @@ export function OemRfqForm({ locale = 'zh' }: Props) {
           color: '#065F46',
         }}
       >
-        <p style={{ fontWeight: 600, marginBottom: 8 }}>{t.successTitle}</p>
-        <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6 }}>{t.successBody}</p>
+        <p style={{ fontWeight: 600, marginBottom: 8 }}>{quickSample ? 'Sample request received' : t.successTitle}</p>
+        <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6 }}>{quickSample ? 'We will email you about sample availability, pricing and shipping.' : t.successBody}</p>
         {locale === 'en' ? (
           <p style={{ margin: '12px 0 0', fontSize: 14 }}>
             <a href="/en/company/longvon#company-trust-heading" style={{ color: '#047857', fontWeight: 600 }}>
@@ -385,7 +386,13 @@ export function OemRfqForm({ locale = 'zh' }: Props) {
       noValidate
       style={{ display: 'flex', flexDirection: 'column', gap: 16, maxWidth: 560, width: '100%' }}
     >
-      <h2 style={{ fontSize: 20, fontWeight: 650, margin: 0 }}>{t.title}</h2>
+      <h2 style={{ fontSize: 20, fontWeight: 650, margin: 0 }}>{quickSample ? 'Request smart ring sample pricing' : t.title}</h2>
+      {quickSample && (
+        <p style={{ margin: 0, color: '#4B5563' }}>
+          We will email you about sample availability, pricing and shipping. Request SDK or Cloud API access below if you need it. Approved access is free during sample testing within the agreed scope. If you want to continue after testing, we will discuss commercial terms.
+          {' '}<a href="/en/partner/oem?keyword=odm-sample-evaluation#oem-rfq">Open the full project inquiry</a>
+        </p>
+      )}
 
       <fieldset style={fieldsetStyle}>
         <legend style={legendStyle}>{locale === 'zh' ? '联系信息' : 'Contact'}</legend>
@@ -394,8 +401,8 @@ export function OemRfqForm({ locale = 'zh' }: Props) {
           <input required name="contactName" autoComplete="name" maxLength={100} value={contactName} onChange={(e) => setContactName(e.target.value)} style={inputStyle} />
         </label>
         <label style={labelStyle}>
-          {t.company}
-          <input required name="companyName" autoComplete="organization" maxLength={200} value={companyName} onChange={(e) => setCompanyName(e.target.value)} style={inputStyle} />
+          {quickSample ? 'Company (optional)' : t.company}
+          <input required={!quickSample} name="companyName" autoComplete="organization" maxLength={200} value={companyName} onChange={(e) => setCompanyName(e.target.value)} style={inputStyle} />
         </label>
         <label style={labelStyle}>
           {t.email}
@@ -426,150 +433,168 @@ export function OemRfqForm({ locale = 'zh' }: Props) {
         </label>
       </fieldset>
 
-      <fieldset style={fieldsetStyle}>
-        <legend style={legendStyle}>{locale === 'zh' ? '项目信息' : 'Project'}</legend>
+      {quickSample ? (
         <label style={labelStyle}>
-          {t.projectType}
-          <select
-            required
-            value={projectType}
-            onChange={(e) => setProjectType(e.target.value)}
-            style={inputStyle}
-          >
-            <option value="">{t.selectPlaceholder}</option>
-            {PROJECT_TYPES.map((p) => (
-              <option key={p.value} value={p.value}>
-                {label.projectType(p.value)}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label style={labelStyle}>
-          {t.productInterest}
-          <select
-            required
-            value={productInterest}
-            onChange={(e) => setProductInterest(e.target.value)}
-            style={inputStyle}
-          >
-            <option value="">{t.selectPlaceholder}</option>
-            {PRODUCT_INTERESTS.map((p) => (
-              <option key={p} value={p}>
-                {label.product(p)}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label style={labelStyle}>
-          {t.projectStage}
-          <select
-            required
-            value={projectStage}
-            onChange={(e) => setProjectStage(e.target.value)}
-            style={inputStyle}
-          >
-            <option value="">{t.selectPlaceholder}</option>
-            {PROJECT_STAGES.map((p) => (
-              <option key={p} value={p}>
-                {label.stage(p)}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label style={labelStyle}>
-          {t.quantity}
-          <select value={quantity} onChange={(e) => setQuantity(e.target.value)} style={inputStyle}>
-            <option value="">{t.selectPlaceholder}</option>
-            {QUANTITIES.map((p) => (
-              <option key={p} value={p}>
-                {label.quantity(p)}
-              </option>
-            ))}
-          </select>
-        </label>
-      </fieldset>
-
-      <fieldset style={fieldsetStyle}>
-        <legend style={legendStyle}>{locale === 'en' ? 'Quotation brief (optional)' : '报价准备资料（选填）'}</legend>
-        <label style={labelStyle}>
-          {locale === 'en' ? 'Intended product / model / use case' : '意向产品 / 型号 / 应用场景'}
-          <input name="modelUseCase" value={modelUseCase} onChange={(e) => setModelUseCase(e.target.value)} maxLength={300} style={inputStyle} />
-        </label>
-        <label style={labelStyle}>
-          {locale === 'en' ? 'Sample / pilot / annual forecast quantities' : '样品 / 试产 / 年度预测数量'}
-          <input name="quantityPlan" value={quantityPlan} onChange={(e) => setQuantityPlan(e.target.value)} maxLength={200} style={inputStyle} placeholder={locale === 'en' ? 'Samples: … / Pilot: … / Annual forecast: …' : '样品：… / 试产：… / 年度预测：…'} aria-describedby="quantity-plan-note" />
-        </label>
-        <p id="quantity-plan-note" style={{margin:0,fontSize:13,color:'#6B7280'}}>{locale === 'en' ? 'Estimates are not orders or an advertised MOQ. Leave unknown items blank.' : '需求估计不是订单，也不是对外公布的 MOQ。未知项可留空。'}</p>
-      </fieldset>
-
-      <fieldset style={fieldsetStyle}>
-        <legend style={legendStyle}>{t.capabilities}</legend>
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
-            gap: 8,
-          }}
-        >
-          {CAPABILITIES.map((cap) => (
-            <label
-              key={cap}
-              style={{
-                display: 'flex',
-                alignItems: 'flex-start',
-                gap: 8,
-                fontSize: 14,
-                color: '#374151',
-                lineHeight: 1.4,
-              }}
-            >
-              <input
-                type="checkbox"
-                checked={capabilities.includes(cap)}
-                onChange={() => toggleCapability(cap)}
-                style={{ marginTop: 3 }}
-              />
-              <span>{label.cap(cap)}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
-
-      <fieldset style={fieldsetStyle}>
-        <legend style={legendStyle}>{locale === 'zh' ? '市场与时间' : 'Market & Timeline'}</legend>
-        <label style={labelStyle}>
-          {t.market}
-          <select value={market} onChange={(e) => setMarket(e.target.value)} style={inputStyle}>
-            <option value="">{t.selectPlaceholder}</option>
-            {MARKETS.map((p) => (
-              <option key={p} value={p}>
-                {label.market(p)}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label style={labelStyle}>
-          {t.timeline}
-          <select value={timeline} onChange={(e) => setTimeline(e.target.value)} style={inputStyle}>
-            <option value="">{t.selectPlaceholder}</option>
-            {TIMELINES.map((p) => (
-              <option key={p} value={p}>
-                {label.timeline(p)}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label style={labelStyle}>
-          {t.message}
+          Quantity, shipping country and what you want to test (optional)
           <textarea
+            name="message"
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            placeholder={t.messagePlaceholder}
-            rows={4}
+            placeholder="For example: 2 rings, shipping to Germany, to evaluate SDK integration"
+            maxLength={1000}
+            rows={3}
             style={{ ...inputStyle, resize: 'vertical' }}
           />
         </label>
-      </fieldset>
+      ) : (
+        <>
+          <fieldset style={fieldsetStyle}>
+            <legend style={legendStyle}>{locale === 'zh' ? '项目信息' : 'Project'}</legend>
+            <label style={labelStyle}>
+              {t.projectType}
+              <select
+                required
+                value={projectType}
+                onChange={(e) => setProjectType(e.target.value)}
+                style={inputStyle}
+              >
+                <option value="">{t.selectPlaceholder}</option>
+                {PROJECT_TYPES.map((p) => (
+                  <option key={p.value} value={p.value}>
+                    {label.projectType(p.value)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label style={labelStyle}>
+              {t.productInterest}
+              <select
+                required
+                value={productInterest}
+                onChange={(e) => setProductInterest(e.target.value)}
+                style={inputStyle}
+              >
+                <option value="">{t.selectPlaceholder}</option>
+                {PRODUCT_INTERESTS.map((p) => (
+                  <option key={p} value={p}>
+                    {label.product(p)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label style={labelStyle}>
+              {t.projectStage}
+              <select
+                required
+                value={projectStage}
+                onChange={(e) => setProjectStage(e.target.value)}
+                style={inputStyle}
+              >
+                <option value="">{t.selectPlaceholder}</option>
+                {PROJECT_STAGES.map((p) => (
+                  <option key={p} value={p}>
+                    {label.stage(p)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label style={labelStyle}>
+              {t.quantity}
+              <select value={quantity} onChange={(e) => setQuantity(e.target.value)} style={inputStyle}>
+                <option value="">{t.selectPlaceholder}</option>
+                {QUANTITIES.map((p) => (
+                  <option key={p} value={p}>
+                    {label.quantity(p)}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </fieldset>
+
+          <fieldset style={fieldsetStyle}>
+            <legend style={legendStyle}>{locale === 'en' ? 'Quotation brief (optional)' : '报价准备资料（选填）'}</legend>
+            <label style={labelStyle}>
+              {locale === 'en' ? 'Intended product / model / use case' : '意向产品 / 型号 / 应用场景'}
+              <input name="modelUseCase" value={modelUseCase} onChange={(e) => setModelUseCase(e.target.value)} maxLength={300} style={inputStyle} />
+            </label>
+            <label style={labelStyle}>
+              {locale === 'en' ? 'Sample / pilot / annual forecast quantities' : '样品 / 试产 / 年度预测数量'}
+              <input name="quantityPlan" value={quantityPlan} onChange={(e) => setQuantityPlan(e.target.value)} maxLength={200} style={inputStyle} placeholder={locale === 'en' ? 'Samples: … / Pilot: … / Annual forecast: …' : '样品：… / 试产：… / 年度预测：…'} aria-describedby="quantity-plan-note" />
+            </label>
+            <p id="quantity-plan-note" style={{margin:0,fontSize:13,color:'#6B7280'}}>{locale === 'en' ? 'Estimates are not orders or an advertised MOQ. Leave unknown items blank.' : '需求估计不是订单，也不是对外公布的 MOQ。未知项可留空。'}</p>
+          </fieldset>
+
+          <fieldset style={fieldsetStyle}>
+            <legend style={legendStyle}>{t.capabilities}</legend>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
+                gap: 8,
+              }}
+            >
+              {CAPABILITIES.map((cap) => (
+                <label
+                  key={cap}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'flex-start',
+                    gap: 8,
+                    fontSize: 14,
+                    color: '#374151',
+                    lineHeight: 1.4,
+                  }}
+                >
+                  <input
+                    type="checkbox"
+                    checked={capabilities.includes(cap)}
+                    onChange={() => toggleCapability(cap)}
+                    style={{ marginTop: 3 }}
+                  />
+                  <span>{label.cap(cap)}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset style={fieldsetStyle}>
+            <legend style={legendStyle}>{locale === 'zh' ? '市场与时间' : 'Market & Timeline'}</legend>
+            <label style={labelStyle}>
+              {t.market}
+              <select value={market} onChange={(e) => setMarket(e.target.value)} style={inputStyle}>
+                <option value="">{t.selectPlaceholder}</option>
+                {MARKETS.map((p) => (
+                  <option key={p} value={p}>
+                    {label.market(p)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label style={labelStyle}>
+              {t.timeline}
+              <select value={timeline} onChange={(e) => setTimeline(e.target.value)} style={inputStyle}>
+                <option value="">{t.selectPlaceholder}</option>
+                {TIMELINES.map((p) => (
+                  <option key={p} value={p}>
+                    {label.timeline(p)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label style={labelStyle}>
+              {t.message}
+              <textarea
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder={t.messagePlaceholder}
+                rows={4}
+                style={{ ...inputStyle, resize: 'vertical' }}
+              />
+            </label>
+          </fieldset>
+
+        </>
+      )}
 
       <div style={{ display: 'none' }} aria-hidden="true">
         <label>
@@ -592,7 +617,7 @@ export function OemRfqForm({ locale = 'zh' }: Props) {
       </div> : null}
 
       <button type="submit" disabled={state === 'submitting'} style={buttonStyle}>
-        {state === 'submitting' ? t.submitting : t.submit}
+        {state === 'submitting' ? t.submitting : quickSample ? 'Send sample request' : t.submit}
       </button>
     </form>
   );

@@ -42,7 +42,7 @@ const FAQS = [
   {
     question: 'Does LONGVON provide a public self-serve SDK download?',
     answer:
-      'No. SDK and cloud API access are enabled under OEM/ODM or technology partnerships. Scope is defined per project.',
+      'Request SDK or Cloud API access from LONGVON, either with a sample order or through a technical evaluation request. Approved access is free during sample testing, within the agreed scope. If you decide to proceed after testing, we will discuss commercial terms for continued use.',
   },
   {
     question: 'Can partners access 100Hz PPG raw data?',
@@ -93,15 +93,48 @@ export default function EnSmartRingSdkApiPage() {
             {PROCUREMENT_COPY.en.technicalCta}
           </Link>
           <Link
-            href={oemJourneyRfqHref('en')}
+            href={`${oemJourneyRfqHref('en')}&sample=quick#oem-rfq`}
             data-procurement-cta="sdk-sample"
             style={{ display: 'inline-block', padding: '12px 20px', border: '1px solid #1D4ED8', color: '#1D4ED8', borderRadius: 8, fontWeight: 600 }}
           >
-            Request a sample evaluation
+            Request sample pricing
           </Link>
         </div>
       }
     >
+      <aside
+        aria-labelledby="project-fit"
+        style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: 12, padding: 20, marginBottom: 28 }}
+      >
+        <h2 id="project-fit" style={{ fontSize: 22, margin: '0 0 12px' }}>Is this a fit for your project?</h2>
+        <ol style={{ margin: '0 0 18px', paddingLeft: 22, lineHeight: 1.6 }}>
+          <li><strong>Request access.</strong> Ask LONGVON for SDK or Cloud API access when you order samples or submit a technical evaluation request.</li>
+          <li><strong>Test with samples.</strong> Approved SDK and Cloud API access is free during sample testing, within the agreed scope. Samples and shipping are quoted separately.</li>
+          <li><strong>Discuss next steps.</strong> If you want to continue after testing, we will discuss the commercial terms for ongoing use and cooperation.</li>
+        </ol>
+        <dl style={{ display: 'grid', gap: 14, margin: 0, lineHeight: 1.6 }}>
+          <div>
+            <dt><strong>Can we use our own app?</strong></dt>
+            <dd style={{ margin: 0 }}>
+              Yes. Partner SDK access is scoped to your project. Confirm the ring model, app platforms and data you need before choosing a sample. <a href="#smart-ring-sdk">See SDK details</a>.
+            </dd>
+          </div>
+          <div>
+            <dt><strong>Which data can we evaluate?</strong></dt>
+            <dd style={{ margin: 0 }}>
+              Qualified OEM/ODM partners can discuss <a href="#100hz-raw-ppg">100Hz raw PPG</a>. Transfer and buffering depend on the agreed setup.
+              The <a href="#cloud-api-integration">Cloud API</a> provides separately authorized outputs. Tell us which signals or metrics your app needs.
+            </dd>
+          </div>
+          <div>
+            <dt><strong>How do we get samples?</strong></dt>
+            <dd style={{ margin: 0 }}>
+              Request pricing and share the quantity, shipping country and what you want to test, if known.
+              We confirm sample availability, pricing and shipping by email. If you need SDK, Cloud API or raw PPG access, mention that in your request so we can confirm the evaluation scope before you order.
+            </dd>
+          </div>
+        </dl>
+      </aside>
       <nav aria-label={PROCUREMENT_COPY.en.navigation} style={{ display: 'flex', flexWrap: 'wrap', gap: 16, marginBottom: 28 }}>
         {[['100hz-raw-ppg', RAW_PPG_COPY.en.title], ['smart-ring-sdk', PROCUREMENT_COPY.en.sdkTitle], ['cloud-health-algorithms', PROCUREMENT_COPY.en.cloudTitle], ['cloud-api-integration', PROCUREMENT_COPY.en.apiTitle], ['technical-evaluation', PROCUREMENT_COPY.en.evaluationTitle]].map(([id, title]) => <a key={id} href={`#${id}`} style={{ color: '#1D4ED8', textDecoration: 'underline' }}>{title}</a>)}
       </nav>

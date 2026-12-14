@@ -40,6 +40,27 @@ assert.equal(await page.locator('h1').count(),1);
   const failedStatus=[400,429,500,502][report.tests.length];const errorText=await form.getByRole('alert').innerText();assert.ok(errorText.length>20);await page.screenshot({path:path.join(dir,`${locale}-${kind}-failure-${failedStatus}.png`),fullPage:true});
   await form.locator('button[type="submit"]').click();await page.waitForFunction(()=>!document.querySelector('form'));assert.equal(posts.length,2);const b=posts[1];
   assert.equal(b.cooperationType,'oem');assert.equal(b.phone,phone);assert.equal(b.sourcePage,prefix+'/partner/oem');assert.equal(b.sourceKeyword,interest+'|ai:chatgpt');assert.equal(b.firstLandingPage,pathname+first);assert.equal(b.firstUtmSource,'chatgpt');assert.equal(b.latestUtmSource,'perplexity');assert.equal(b.firstUtmCampaign,'SYNTHETIC-FIRST');assert.equal(b.latestUtmCampaign,'SYNTHETIC-LATEST');assert.equal(b.firstUtmContent,'first-'+kind);assert.equal(b.latestUtmContent,'latest-'+kind);assert.equal(b.firstUtmTerm,'first-research');assert.equal(b.latestUtmTerm,'latest-integration');assert.equal(b.attributionChannel,'AI Assistant');assert.equal(b.website,undefined);
+  if (locale === 'en' && kind === 'sdk') {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(base + pathname + latest);
+    await page.getByRole('link', { name: 'Request sample pricing' }).click();
+    await page.waitForURL(base + '/en/partner/oem?keyword=odm-sample-evaluation&sample=quick#oem-rfq');
+    const sample = page.locator('#oem-rfq form');
+    await sample.getByRole('heading', { name: 'Request smart ring sample pricing' }).waitFor();
+    assert.deepEqual(await sample.locator('input[required]').evaluateAll(inputs => inputs.map(input => input.name)), ['contactName', 'email', 'phone']);
+    assert.equal(await sample.locator('select').count(), 0);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await sample.locator('[name="contactName"]').fill('[TEST SYNTHETIC SAMPLE]');
+    await sample.locator('[name="email"]').fill('sample@example.invalid');
+    await sample.locator('[name="phone"]').fill(phone);
+    await sample.getByRole('button', { name: 'Send sample request' }).click();
+    await page.getByText('Sample request received', { exact: true }).waitFor();
+    assert.equal(posts.length, 3);
+    assert.equal(posts[2].companyName, undefined);
+    assert.match(posts[2].remark, /Prototype \/ Sample Evaluation/);
+    assert.equal(posts[2].sourceKeyword, 'odm-sample-evaluation|ai:chatgpt');
+    report.quickSample = { mobileWidth: 390, requiredFields: 3, syntheticPosts: 1, sourcePreserved: true };
+  }
   fs.writeFileSync(path.join(dir,`${locale}-${kind}-synthetic-payload.json`),JSON.stringify(b,null,2)+'\n');report.tests.push({locale,kind,status:200,canonical:true,hreflang:true,visibleFaqMatchesSchema:true,mobileOverflow:false,cta:prefix+'/partner/oem?keyword='+interest,syntheticPosts:2,errorStatus:failedStatus,errorText,emailFallback:true,firstLatestUtmAndAiPreserved:true,phoneUnchanged:true});await ctx.close();
  }
  for(const p of ['/en/smart-ring-respiratory','/smart-ring-respiratory']){const r=await fetch(base+p,{redirect:'manual'});assert.equal(r.status,308);assert.equal(r.headers.get('location'),p.replace('smart-ring-respiratory','smart-ring-sleep-respiratory'))}

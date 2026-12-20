@@ -1,4 +1,4 @@
-import { OEM_JOURNEY_COPY, oemJourneyPath } from '../../../../lib/oem-journey';
+import { OEM_JOURNEY_COPY, oemJourneyPath, oemJourneyRfqHref } from '../../../../lib/oem-journey';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getSiteUrl } from '../../../../lib/site';
@@ -84,6 +84,28 @@ export default function EnglishRing1cPage() {
         >
           MATEYOU Ring1C Smart Ring
         </h1>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px 18px', marginBottom: 24 }}>
+          <Link
+            href={`${oemJourneyRfqHref('en')}&sample=quick#oem-rfq`}
+            data-procurement-cta="ring1c-sample"
+            aria-describedby="ring1c-sample-fields"
+            style={{
+              padding: '12px 20px',
+              background: '#1D4ED8',
+              color: '#fff',
+              borderRadius: 8,
+              fontSize: 16,
+              fontWeight: 600,
+              lineHeight: 1.5,
+              textAlign: 'center',
+            }}
+          >
+            Request Ring1C sample pricing
+          </Link>
+          <p id="ring1c-sample-fields" style={{ margin: 0, maxWidth: 360, fontSize: 14, lineHeight: 1.5, color: '#4B5563' }}>
+            All you need is your name, business email and phone or WhatsApp number.
+          </p>
+        </div>
         <p style={{ fontSize: 18, color: '#1F2937', lineHeight: 1.75, marginBottom: 24, maxWidth: 820 }}>
           MATEYOU Ring1C is a smart ring reference product designed and manufactured by {LEGAL_NAME_EN}{' '}
           (LONGVON). It is a consumer health-monitoring wearable—not a medical device—with {TOTAL_HEALTH_METRICS}{' '}

@@ -13,6 +13,7 @@ import {
 
 const site = getSiteUrl();
 const SLUG = 'smart-ring-technology';
+const sdkPath = geoPath('smart-ring-sdk-api', 'en');
 
 export const metadata: Metadata = {
   title: { absolute: 'Smart Ring Technology & Development | LONGVON' },
@@ -45,9 +46,9 @@ const FAQS = [
       'Multi-wavelength PPG, temperature sensing, 6-axis motion sensing, companion apps, and algorithms for sleep and respiratory health monitoring.',
   },
   {
-    question: 'Does LONGVON provide SDK and cloud API?',
+    question: 'Can I use LONGVON smart rings with my own app?',
     answer:
-      'Yes as partner capabilities. Access and integration depth are defined during OEM/ODM engagement.',
+      'Yes. Use the LONGVON Smart Ring SDK & Cloud API page to apply for access or request a private sample quote. LONGVON confirms device compatibility, data permissions and testing scope for each project.',
   },
 ];
 
@@ -73,6 +74,15 @@ export default function EnTechnologyPage() {
       h1="Smart Ring Technology & Development"
       lead={`${ENTITY_STATEMENT_EN} ${BRAND_RELATION_EN}`}
       faqs={FAQS}
+      heroActions={
+        <Link
+          href={sdkPath}
+          data-procurement-cta="technology-sdk"
+          style={{ display: 'inline-block', marginTop: 20, padding: '12px 18px', borderRadius: 8, background: '#1D4ED8', color: '#fff', fontWeight: 600 }}
+        >
+          SDK &amp; Cloud API access and samples
+        </Link>
+      }
     >
       <h2 style={h2}>Technology positioning</h2>
       <p style={p}>
@@ -99,10 +109,16 @@ export default function EnTechnologyPage() {
 
       <h2 style={h2}>App, SDK, and cloud API</h2>
       <p style={p}>
-        LONGVON develops companion mobile apps (including the MATEYOU App for Ring1C). Partner SDK and cloud API
-        integration — including pathways to 100Hz PPG raw data for qualified partners — are available as project-scoped
-        capabilities. See{' '}
-        <Link href={geoPath('smart-ring-sdk-api', 'en')}>Smart Ring SDK &amp; Cloud API</Link> for cooperation details.
+        LONGVON develops companion apps, including the MATEYOU App for Ring1C. Teams building their own app can{' '}
+        <Link href={sdkPath} style={{ color: '#1D4ED8', textDecoration: 'underline' }}>
+          apply for LONGVON smart ring SDK or Cloud API access and request samples
+        </Link>. Approved access is free within the agreed scope during sample testing. Qualified partners can also discuss 100Hz raw PPG access.
+      </p>
+      <p style={p}>
+        Share the application page with your engineering team{' '}
+        <Link href={sdkPath} style={{ color: '#1D4ED8', textDecoration: 'underline', overflowWrap: 'anywhere' }}>
+          {site}{sdkPath}
+        </Link>
       </p>
 
       <h2 style={h2}>End-to-end chain</h2>
@@ -116,7 +132,7 @@ export default function EnTechnologyPage() {
 
       <h2 style={h2}>Continue</h2>
       <p style={p}>
-        <Link href={geoPath('smart-ring-sdk-api', 'en')}>SDK &amp; Cloud API</Link> →{' '}
+        <Link href={sdkPath}>SDK &amp; Cloud API</Link> →{' '}
         <Link href={geoPath('smart-ring-sleep-monitoring', 'en')}>Sleep Monitoring</Link> →{' '}
         <Link href={geoPath('smart-ring-sleep-respiratory', 'en')}>Respiratory</Link> →{' '}
         <Link href={geoPath('smart-ring-osa', 'en')}>OSA-related</Link> →{' '}

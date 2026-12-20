@@ -3,7 +3,9 @@ import type { GeoLocale } from './geo';
 // GEO-43-004: reorganized existing capabilities, not new specifications.
 // Commercial scope comes from the owner-approved PR24 OEM_JOURNEY_COPY.
 export function technicalEvaluationRfqHref(locale: GeoLocale): string {
-  return `${locale === 'en' ? '/en' : ''}/partner/oem?keyword=sdk-api-evaluation`;
+  return locale === 'en'
+    ? '/en/partner/oem?keyword=sdk-api-evaluation#oem-rfq'
+    : '/partner/oem?keyword=sdk-api-evaluation';
 }
 export const PROCUREMENT_COPY = {
   en: {
@@ -11,9 +13,9 @@ export const PROCUREMENT_COPY = {
     manufacturerH1: 'Smart Ring Manufacturer in Shenzhen, China',
     manufacturerLead: 'LONGVON develops and manufactures smart rings for brands and digital-health projects. Define your existing-platform OEM or custom ODM scope across hardware, firmware, health algorithms, App, SDK/API and manufacturing.',
     projectCta: 'Discuss your OEM/ODM project',
-    technicalCta: 'Request a technical evaluation',
-    sdkLead: 'Evaluate 100Hz raw PPG, device SDK and customer-owned App integration, cloud health algorithms and Cloud API access with LONGVON. Hardware, data permissions and device/App/cloud responsibilities are confirmed per project.',
-    sdkH1: 'Smart Ring SDK, Raw PPG & Cloud API Integration',
+    technicalCta: 'Apply for SDK or API access',
+    sdkLead: 'Building your own app? Apply to LONGVON for smart ring SDK or Cloud API access. Approved access is free within the agreed scope during sample testing. Request a private quote for samples and shipping.',
+    sdkH1: 'Smart Ring SDK & Cloud API for OEM Partners',
     scopeTitle: 'Choose an existing platform or a custom development scope',
     oemTitle: 'Existing-platform standard OEM',
     oemBody: 'Discuss Ring1 or Ring1C platform suitability, the selected hardware configuration, branding and packaging.',

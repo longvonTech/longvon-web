@@ -1,0 +1,71 @@
+name: Sync approved llms.txt
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/sync-llms.yml'
+      - 'scripts/recovery/sync-llms*.cjs'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sync-llms.yml'
+      - 'scripts/recovery/sync-llms*.cjs'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Sync only the approved llms.txt to ECS after explicit owner approval'
+        type: boolean
+        default: false
+        required: true
+      confirmation:
+        description: 'Type llms.txt to confirm the single-file release'
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.20.2'
+      - name: Test approved file, backup and rollback
+        run: |
+          node --test scripts/recovery/sync-llms.test.cjs
+          node --check - < scripts/recovery/sync-llms.cjs
+
+  sync:
+    needs: test
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish && inputs.confirmation == 'llms.txt'
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify, back up and atomically sync only llms.txt
+        env:
+          ECS_HOST: ${{ secrets.ECS_HOST }}
+          ECS_USER: ${{ secrets.ECS_USER }}
+          ECS_SSH_KEY_B64: ${{ secrets.ECS_SSH_KEY_B64 }}
+        run: |
+          set -euo pipefail
+          umask 077
+          key="$(mktemp "$RUNNER_TEMP/llms-key.XXXXXXXX")"
+          trap 'rm -f -- "$key"' EXIT
+          printf '%s' "$ECS_SSH_KEY_B64" | base64 -d > "$key"
+          ssh -T -i "$key" -o BatchMode=yes -o ConnectTimeout=20 -o StrictHostKeyChecking=yes \
+            -o HostKeyAlias=longvon-ecs -o "UserKnownHostsFile=$GITHUB_WORKSPACE/.github/ecs_known_hosts" \
+            "$ECS_USER@$ECS_HOST" 'node - --publish-llms' < scripts/recovery/sync-llms.cjs

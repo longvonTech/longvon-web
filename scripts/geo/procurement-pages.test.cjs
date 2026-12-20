@@ -1,5 +1,33 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),ts=require('typescript'),{test}=require('node:test'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'../..');
+
+test('root layout omits the analytics child when the ID is unset or empty', async () => {
+  const source = fs.readFileSync(path.join(root, 'apps/web/app/layout.tsx'), 'utf8');
+  const { outputText } = ts.transpileModule(source, {
+    fileName: 'layout.tsx',
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2021, jsx: ts.JsxEmit.ReactJSX },
+  });
+  for (const id of [undefined, '', 'synthetic-local-id']) {
+    const exports = {};
+    const env = id === undefined ? {} : { NEXT_PUBLIC_BAIDU_TONGJI_ID: id };
+    const imports = {
+      'react/jsx-runtime': require('react/jsx-runtime'),
+      'next/headers': { headers: async () => ({ get: () => 'en' }) },
+      'next/script': { default: 'script' },
+      '../lib/site': { getSiteUrl: () => 'https://www.longvon.com' },
+      '../lib/i18n-routes': { HTML_LANG_HEADER: 'x-test-lang' },
+      '../components/GlobalNav': { GlobalNav: 'nav' },
+      '../components/GlobalFooter': { GlobalFooter: 'footer' },
+      '../components/LeadAttributionCapture': { LeadAttributionCapture: 'div' },
+      './globals.css': {},
+    };
+    vm.runInNewContext(outputText, { exports, process: { env }, URL, require: name => imports[name] });
+    const html = await exports.default({ children: null });
+    const head = html.props.children.find(child => child.type === 'head');
+    if (id) assert.equal(head.props.children.props.id, 'baidu-tongji');
+    else assert.equal(head.props.children, null, 'do not emit an empty text node inside head');
+  }
+});
 function load(file){const exports={};vm.runInNewContext(ts.transpileModule(fs.readFileSync(path.join(root,file),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2021}}).outputText,{exports});return exports}
 const m=load('apps/web/lib/procurement-pages.ts'),commercial=load('apps/web/lib/geo-commercial.ts');
 test('technical-evaluation links preserve locale and only carry interest, not fabricated acquisition',()=>{for(const l of ['en','zh']){const u=new URL(m.technicalEvaluationRfqHref(l),'https://www.longvon.com');assert.equal(u.pathname,(l==='en'?'/en':'')+'/partner/oem');assert.deepEqual([...u.searchParams], [['keyword','sdk-api-evaluation']])}});

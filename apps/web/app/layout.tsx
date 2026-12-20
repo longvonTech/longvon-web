@@ -52,8 +52,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang={lang}>
       <head>
-        {/* 百度统计——仅在有统计ID时注入，避免本地开发被误统计 */}
-        {BAIDU_TONGJI_ID && (
+        {/* An empty string in <head> can break hydration and subsequent RFQ navigation. */}
+        {BAIDU_TONGJI_ID ? (
           <Script id="baidu-tongji" strategy="afterInteractive">
             {`var _hmt = _hmt || [];
 (function() {
@@ -63,7 +63,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   s.parentNode.insertBefore(hm, s);
 })();`}
           </Script>
-        )}
+        ) : null}
       </head>
       <body>
         <LeadAttributionCapture />

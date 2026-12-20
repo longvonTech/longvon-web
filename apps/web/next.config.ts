@@ -13,6 +13,9 @@ const nextConfig: NextConfig = {
     root: monorepoRoot,
   },
   reactStrictMode: true,
+  // The locale layout reads request headers. Emit metadata in the initial
+  // <head> for every user agent, before Next.js streams the page body.
+  htmlLimitedBots: /.*/,
   // 允许从阿里云OSS或CDN加载图片（生产环境图片托管域名）
   images: {
     remotePatterns: [

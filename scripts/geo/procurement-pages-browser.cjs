@@ -2,7 +2,38 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{chromium}=require('playwright');
 const base=process.env.GEO_BASE_URL||'http://127.0.0.1:34673',dir=path.resolve(process.env.PROCUREMENT_EVIDENCE_DIR||'.geo-evidence/procurement');
 assert.equal(new URL(base).hostname,'127.0.0.1');fs.mkdirSync(dir,{recursive:true});
+
+// Inspect the wire response. Hydration can move a late link into the DOM head
+// and hide a regression in the HTML that search engines initially receive.
+async function checkInitialMetadata() {
+  const results = [];
+  for (const name of ['technology', 'sleep-monitoring', 'manufacturer', 'oem-odm', 'sdk-api']) {
+    const path = '/en/smart-ring-' + name;
+    const url = 'https://www.longvon.com' + path;
+    for (const agent of ['Mozilla/5.0', 'Googlebot/2.1']) {
+      const res = await fetch(base + path + '?utm_source=regression', {
+        headers: { 'user-agent': agent }, redirect: 'manual',
+      });
+      const label = path + ' ' + agent;
+      assert.equal(res.status, 200, label);
+      const html = await res.text();
+      const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1];
+      assert.ok(head, label);
+      const links = html.match(/<link\b[^>]*\brel="canonical"[^>]*>/gi) || [];
+      assert.equal(links.length, 1, label);
+      assert.ok(head.includes(links[0]), label + ' canonical must precede </head>');
+      assert.ok(links[0].includes('href="' + url + '"'), label + ' canonical must be clean');
+      assert.match(head, /<title>[^<]+<\/title>/i, label);
+      assert.match(head, /<meta\b[^>]*name="description"[^>]*>/i, label);
+      assert.equal((head.match(/<link\b[^>]*\bhreflang=/gi) || []).length, 3, label);
+      results.push({ path, agent });
+    }
+  }
+  return results;
+}
+
 (async()=>{const browser=await chromium.launch({headless:true,...(process.env.GEO_CHROME_EXECUTABLE?{executablePath:process.env.GEO_CHROME_EXECUTABLE}:{})});const report={startedAt:new Date().toISOString(),scope:'local built candidate, synthetic intercepted POST only',productionPosts:0,tests:[],internalLinks:[],errors:[]},checked=new Set();try{
+ report.initialMetadata = await checkInitialMetadata();
  for(const locale of ['en','zh'])for(const kind of ['manufacturer','sdk']){
   const prefix=locale==='en'?'/en':'',slug=kind==='sdk'?'smart-ring-sdk-api':'smart-ring-manufacturer',pathname=prefix+'/'+slug,ctx=await browser.newContext({viewport:{width:1440,height:1100}}),page=await ctx.newPage(),posts=[];
   let errorStatus=[400,429,500,502][report.tests.length];

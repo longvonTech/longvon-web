@@ -47,7 +47,7 @@
     },
     {
       "path": "apps/web/next.config.ts",
-      "sha256": "48fe0a78b857e4108ebab339433795c1a3a57e618d8955e3f467ab8d09cd8e91"
+      "sha256": "a37840c7c414ef7517c290d1cacf588df4eab73e8828e8f135ee9bea3cd7c9c7"
     },
     {
       "path": "packages/database/prisma/schema.prisma",

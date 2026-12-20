@@ -41,6 +41,8 @@ async function checkInitialMetadata() {
    ['manufacturer', 'Request OEM/ODM Consultation', '', false],
    ['oem-odm', 'Discuss sample suitability', '?keyword=odm-sample-evaluation', true],
    ['sdk-api', 'Request sample pricing', '?keyword=odm-sample-evaluation&sample=quick#oem-rfq', true],
+   ['products/ring1c', 'Request Ring1C sample pricing', '?keyword=odm-sample-evaluation&sample=quick#oem-rfq', false],
+   ['products/ring1c', 'Request Ring1C sample pricing', '?keyword=odm-sample-evaluation&sample=quick#oem-rfq', true],
  ]) {
    const viewport = mobile ? {width:390,height:844} : {width:1280,height:720};
    const ctx = await browser.newContext({viewport});
@@ -52,13 +54,30 @@ async function checkInitialMetadata() {
      });
      const page = await ctx.newPage();
      page.on('pageerror', err => report.errors.push(err.message));
-     await page.goto(base+'/en/smart-ring-'+slug, {waitUntil:'networkidle'});
+     const isRing1c = slug === 'products/ring1c';
+     const pathname = isRing1c ? '/en/products/ring1c' : '/en/smart-ring-'+slug;
+     await page.goto(base+pathname, {waitUntil:'networkidle'});
      assert.ok(await page.title(), slug+' missing title after hydration');
-     await page.getByRole('link', {name:label,exact:true}).click();
+     const entry = page.getByRole('link', {name:label,exact:true});
+     if (isRing1c) {
+       const box = await entry.boundingBox();
+       assert.ok(box && box.y >= 0 && box.y + box.height <= viewport.height, 'sample link above the fold');
+       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+       assert.equal(await page.getByRole('link', {name:'OEM / ODM →',exact:true}).getAttribute('href'), '/en/partner/oem');
+     }
+     await entry.click();
      await page.waitForURL(base+'/en/partner/oem'+target);
      const form = page.locator('#oem-rfq form');
      await form.locator('input[name="contactName"]').waitFor({state:'visible',timeout:8000});
      assert.equal(await form.locator('[required]').count(), target.includes('sample=quick') ? 3 : 7);
+     if (isRing1c) {
+       assert.deepEqual(await form.locator('[required]').evaluateAll(fields => fields.map(f => f.name)), ['contactName','email','phone']);
+       assert.ok(await form.getByRole('button', {name:'Send sample request'}).isEnabled());
+       await page.waitForFunction(() => {
+         const box = document.querySelector('#oem-rfq form')?.getBoundingClientRect();
+         return box && box.top < innerHeight && box.bottom > 0;
+       }, null, {timeout:5000});
+     }
      assert.ok(await form.locator('button[type="submit"]').isVisible());
      report.rfqNavigation.push({slug, label, target, viewport, formVisible:true});
    } finally {

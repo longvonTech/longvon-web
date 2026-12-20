@@ -15,34 +15,35 @@ import { RAW_PPG_COPY } from '../../../lib/raw-ppg';
 
 const site = getSiteUrl();
 const SLUG = 'smart-ring-sdk-api';
+const sdkUrl = `${site}${geoPath(SLUG, 'en')}`;
+const title = 'Smart Ring SDK & Cloud API Access, 100Hz Raw PPG | LONGVON';
+const description = 'Apply for LONGVON smart ring SDK or Cloud API access for your own app. Request a private sample quote or discuss 100Hz raw PPG for qualified OEM/ODM projects.';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Smart Ring SDK, 100Hz Raw PPG & Cloud API | LONGVON' },
-  description:
-    'Integrate LONGVON smart ring hardware via project-scoped partner SDK and cloud API — including 100Hz PPG raw data pathways for qualified OEM/ODM partners.',
+  title: { absolute: title },
+  description,
   alternates: geoAlternates(site, SLUG, 'en'),
   openGraph: {
-    title: 'Smart Ring SDK, 100Hz Raw PPG & Cloud API | LONGVON',
-    description:
-      'Project-scoped partner SDK, cloud API, and 100Hz PPG raw data pathways for qualified OEM/ODM smart ring programs by LONGVON.',
-    url: `${site}/en/${SLUG}`,
+    title,
+    description,
+    url: sdkUrl,
     siteName: 'LONGVON',
     locale: 'en_US',
     type: 'website',
   },
   twitter: {
     card: 'summary',
-    title: 'Smart Ring SDK, 100Hz Raw PPG & Cloud API | LONGVON',
-    description: 'Partner SDK and cloud API for LONGVON smart ring OEM/ODM projects.',
+    title,
+    description,
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
 };
 
 const FAQS = [
   {
-    question: 'Does LONGVON provide a public self-serve SDK download?',
+    question: 'How do I apply for LONGVON smart ring SDK or Cloud API access and request samples?',
     answer:
-      'Request SDK or Cloud API access from LONGVON, either with a sample order or through a technical evaluation request. Approved access is free during sample testing, within the agreed scope. If you decide to proceed after testing, we will discuss commercial terms for continued use.',
+      'Choose “Apply for SDK or API access” to describe your app and data needs, or choose “Request sample pricing” and mention the access you need. LONGVON reviews each request. Approved SDK or Cloud API access is free during sample testing within the agreed scope. We quote samples and shipping privately and discuss ongoing commercial terms after testing.',
   },
   {
     question: 'Can partners access 100Hz PPG raw data?',
@@ -108,8 +109,8 @@ export default function EnSmartRingSdkApiPage() {
       >
         <h2 id="project-fit" style={{ fontSize: 22, margin: '0 0 12px' }}>Is this a fit for your project?</h2>
         <ol style={{ margin: '0 0 18px', paddingLeft: 22, lineHeight: 1.6 }}>
-          <li><strong>Request access.</strong> Ask LONGVON for SDK or Cloud API access when you order samples or submit a technical evaluation request.</li>
-          <li><strong>Test with samples.</strong> Approved SDK and Cloud API access is free during sample testing, within the agreed scope. Samples and shipping are quoted separately.</li>
+          <li><strong>Request access.</strong> Tell us which app platforms and data you need. You can also request access when you ask for samples.</li>
+          <li><strong>Test with samples.</strong> We confirm the ring model and permissions for your project. Only approved SDK and Cloud API access within the agreed test scope is free during sample testing.</li>
           <li><strong>Discuss next steps.</strong> If you want to continue after testing, we will discuss the commercial terms for ongoing use and cooperation.</li>
         </ol>
         <dl style={{ display: 'grid', gap: 14, margin: 0, lineHeight: 1.6 }}>
@@ -130,7 +131,7 @@ export default function EnSmartRingSdkApiPage() {
             <dt><strong>How do we get samples?</strong></dt>
             <dd style={{ margin: 0 }}>
               Request pricing and share the quantity, shipping country and what you want to test, if known.
-              We confirm sample availability, pricing and shipping by email. If you need SDK, Cloud API or raw PPG access, mention that in your request so we can confirm the evaluation scope before you order.
+              We confirm availability and send a private quote for samples and shipping by email. If you need SDK, Cloud API or raw PPG access, mention that in your request so we can confirm the evaluation scope before you order.
             </dd>
           </div>
         </dl>

@@ -34,12 +34,24 @@ async function checkInitialMetadata() {
 
 (async()=>{const browser=await chromium.launch({headless:true,...(process.env.GEO_CHROME_EXECUTABLE?{executablePath:process.env.GEO_CHROME_EXECUTABLE}:{})});const report={startedAt:new Date().toISOString(),scope:'local built candidate, synthetic intercepted POST only',productionPosts:0,tests:[],internalLinks:[],errors:[]},checked=new Set();try{
  report.initialMetadata = await checkInitialMetadata();
+ const sdkPath = '/en/smart-ring-sdk-api';
+ const sdkUrl = 'https://www.longvon.com' + sdkPath;
+ const directory = await fetch(base + '/llms.txt');
+ assert.equal(directory.status, 200);
+ const englishPages = (await directory.text()).split('## Core pages (English)')[1].split('\n## ')[0];
+ assert.equal(englishPages.split('](' + sdkUrl + ')').length, 2, 'one English SDK directory link');
+ const technology = await (await fetch(base + '/en/smart-ring-technology')).text();
+ const hero = technology.match(/<a\b[^>]*data-procurement-cta="technology-sdk"[^>]*>/g) || [];
+ assert.equal(hero.length, 1);
+ assert.ok(hero[0].includes('href="' + sdkPath + '"'), 'clean SDK URL in initial technology HTML');
  // A failed client-side transition may change the URL while leaving the buyer on the old page.
  report.rfqNavigation = [];
  for (const [slug, label, target, mobile] of [
    ['technology', 'Request OEM/ODM Consultation', '', false],
    ['manufacturer', 'Request OEM/ODM Consultation', '', false],
    ['oem-odm', 'Discuss sample suitability', '?keyword=odm-sample-evaluation', true],
+   ['technology', 'Apply for SDK or API access', '?keyword=sdk-api-evaluation#oem-rfq', true],
+   ['technology', 'Request sample pricing', '?keyword=odm-sample-evaluation&sample=quick#oem-rfq', false],
    ['sdk-api', 'Request sample pricing', '?keyword=odm-sample-evaluation&sample=quick#oem-rfq', true],
    ['products/ring1c', 'Request Ring1C sample pricing', '?keyword=odm-sample-evaluation&sample=quick#oem-rfq', false],
    ['products/ring1c', 'Request Ring1C sample pricing', '?keyword=odm-sample-evaluation&sample=quick#oem-rfq', true],
@@ -58,7 +70,20 @@ async function checkInitialMetadata() {
      const pathname = isRing1c ? '/en/products/ring1c' : '/en/smart-ring-'+slug;
      await page.goto(base+pathname, {waitUntil:'networkidle'});
      assert.ok(await page.title(), slug+' missing title after hydration');
-     const entry = page.getByRole('link', {name:label,exact:true});
+     const viaSdk = slug === 'technology' && target !== '';
+     if (viaSdk) {
+       const sdk = page.locator('[data-procurement-cta="technology-sdk"]');
+       await sdk.click();
+       await page.waitForURL(base + sdkPath);
+       assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), sdkUrl);
+       assert.equal(await page.locator('[data-procurement-cta="sdk-evaluation"]').getAttribute('href'),
+         '/en/partner/oem?keyword=sdk-api-evaluation#oem-rfq');
+       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+     }
+     const entry = viaSdk
+       ? page.locator(target.includes('sample=quick') ? '[data-procurement-cta="sdk-sample"]' : '[data-procurement-cta="sdk-hero"]')
+       : page.getByRole('link', {name:label,exact:true});
+     if (viaSdk) assert.equal((await entry.innerText()).trim(), label);
      if (isRing1c) {
        const box = await entry.boundingBox();
        assert.ok(box && box.y >= 0 && box.y + box.height <= viewport.height, 'sample link above the fold');
@@ -73,6 +98,8 @@ async function checkInitialMetadata() {
      if (isRing1c) {
        assert.deepEqual(await form.locator('[required]').evaluateAll(fields => fields.map(f => f.name)), ['contactName','email','phone']);
        assert.ok(await form.getByRole('button', {name:'Send sample request'}).isEnabled());
+     }
+     if (isRing1c || viaSdk) {
        await page.waitForFunction(() => {
          const box = document.querySelector('#oem-rfq form')?.getBoundingClientRect();
          return box && box.top < innerHeight && box.bottom > 0;
@@ -113,7 +140,8 @@ assert.equal(await page.locator('h1').count(),1);
   await page.goto(base+pathname+latest,{waitUntil:'networkidle'});fs.writeFileSync(path.join(dir,`${locale}-${kind}-after.html`),await page.content());await page.screenshot({path:path.join(dir,`${locale}-${kind}-after-desktop.png`),fullPage:true});
   await page.setViewportSize({width:390,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await page.screenshot({path:path.join(dir,`${locale}-${kind}-after-mobile.png`),fullPage:true});await page.setViewportSize({width:1440,height:1100});
   const cta=kind==='sdk'?page.locator('[data-procurement-cta="sdk-hero"]'):page.locator('a[data-oem-stage="0"]').first(),interest=kind==='sdk'?'sdk-api-evaluation':'odm-sample-evaluation';
-  await cta.click();await page.waitForURL(base+prefix+'/partner/oem?keyword='+interest);await page.waitForFunction(()=>document.querySelector('input[name="contactName"]')&&Object.keys(document.querySelector('input[name="contactName"]')).some(k=>k.startsWith('__reactProps$')));
+  const anchor = locale === 'en' && kind === 'sdk' ? '#oem-rfq' : '';
+  await cta.click();await page.waitForURL(base+prefix+'/partner/oem?keyword='+interest+anchor);await page.waitForFunction(()=>document.querySelector('input[name="contactName"]')&&Object.keys(document.querySelector('input[name="contactName"]')).some(k=>k.startsWith('__reactProps$')));
   const form=page.locator('form'),phone=locale==='en'?'+44 7700 900123':'+61 (0) 412 345 678';
   await form.locator('[name="contactName"]').fill('[TEST SYNTHETIC GEO-43-004] '+locale);await form.locator('[name="companyName"]').fill('SYNTHETIC PROCUREMENT ONLY');await form.locator('[name="email"]').fill('geo43-004@example.invalid');await form.locator('[name="phone"]').fill(phone);
   const selects=form.locator('select');await selects.nth(0).selectOption(kind==='sdk'?'Technology Integration':'OEM');await selects.nth(1).selectOption('HR / HRV');await selects.nth(2).selectOption('Prototype / Sample Evaluation');await form.locator('textarea').fill('SYNTHETIC raw PPG / SDK / cloud evaluation, no purchase commitment');

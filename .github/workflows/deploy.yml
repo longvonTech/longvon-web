@@ -83,7 +83,7 @@ jobs:
     needs: build
     runs-on: ubuntu-26.04
     environment: production
-    timeout-minutes: 15
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with:
@@ -109,7 +109,10 @@ jobs:
           SSH_OPTS=(-i "$KEY_FILE" -o BatchMode=yes -o StrictHostKeyChecking=yes -o HostKeyAlias=longvon-ecs -o "UserKnownHostsFile=$GITHUB_WORKSPACE/.github/ecs_known_hosts")
           RELEASE_ID="${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           REMOTE="/root/mateyou/_recovery/incoming/$RELEASE_ID"
+          echo 'Preparing the ECS staging directory.'
           ssh "${SSH_OPTS[@]}" "$ECS_USER@$ECS_HOST" "umask 077; mkdir -p '$REMOTE'"
+          echo 'Staging directory ready. Uploading the release archive and checksum.'
           scp "${SSH_OPTS[@]}" longvon-recovery.tar.gz longvon-recovery.sha256 "$ECS_USER@$ECS_HOST:$REMOTE/"
+          echo 'Upload complete. Starting remote verification and deployment.'
           ssh "${SSH_OPTS[@]}" "$ECS_USER@$ECS_HOST" "cd '$REMOTE' && sha256sum -c longvon-recovery.sha256 && mkdir bundle && tar -xzf longvon-recovery.tar.gz -C bundle && node bundle/scripts/recovery/deploy.cjs --approved=LONGVON-P0-RECOVERY-001"
           echo 'Deployment health passed; browser TEST/SQL/WeCom acceptance is recorded separately.'

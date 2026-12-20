@@ -34,6 +34,37 @@ async function checkInitialMetadata() {
 
 (async()=>{const browser=await chromium.launch({headless:true,...(process.env.GEO_CHROME_EXECUTABLE?{executablePath:process.env.GEO_CHROME_EXECUTABLE}:{})});const report={startedAt:new Date().toISOString(),scope:'local built candidate, synthetic intercepted POST only',productionPosts:0,tests:[],internalLinks:[],errors:[]},checked=new Set();try{
  report.initialMetadata = await checkInitialMetadata();
+ // A failed client-side transition may change the URL while leaving the buyer on the old page.
+ report.rfqNavigation = [];
+ for (const [slug, label, target, mobile] of [
+   ['technology', 'Request OEM/ODM Consultation', '', false],
+   ['manufacturer', 'Request OEM/ODM Consultation', '', false],
+   ['oem-odm', 'Discuss sample suitability', '?keyword=odm-sample-evaluation', true],
+   ['sdk-api', 'Request sample pricing', '?keyword=odm-sample-evaluation&sample=quick#oem-rfq', true],
+ ]) {
+   const viewport = mobile ? {width:390,height:844} : {width:1280,height:720};
+   const ctx = await browser.newContext({viewport});
+   try {
+     await ctx.route('**/*', route => {
+       const req = route.request();
+       return req.method() === 'GET' && new URL(req.url()).hostname === '127.0.0.1'
+         ? route.continue() : route.abort();
+     });
+     const page = await ctx.newPage();
+     page.on('pageerror', err => report.errors.push(err.message));
+     await page.goto(base+'/en/smart-ring-'+slug, {waitUntil:'networkidle'});
+     assert.ok(await page.title(), slug+' missing title after hydration');
+     await page.getByRole('link', {name:label,exact:true}).click();
+     await page.waitForURL(base+'/en/partner/oem'+target);
+     const form = page.locator('#oem-rfq form');
+     await form.locator('input[name="contactName"]').waitFor({state:'visible',timeout:8000});
+     assert.equal(await form.locator('[required]').count(), target.includes('sample=quick') ? 3 : 7);
+     assert.ok(await form.locator('button[type="submit"]').isVisible());
+     report.rfqNavigation.push({slug, label, target, viewport, formVisible:true});
+   } finally {
+     await ctx.close();
+   }
+ }
  for(const locale of ['en','zh'])for(const kind of ['manufacturer','sdk']){
   const prefix=locale==='en'?'/en':'',slug=kind==='sdk'?'smart-ring-sdk-api':'smart-ring-manufacturer',pathname=prefix+'/'+slug,ctx=await browser.newContext({viewport:{width:1440,height:1100}}),page=await ctx.newPage(),posts=[];
   let errorStatus=[400,429,500,502][report.tests.length];

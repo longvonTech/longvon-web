@@ -1,6 +1,6 @@
 import type { SiteLocale } from './i18n-routes';
 export type OemConversionName = 'oem_cta_click' | 'rfq_start' | 'rfq_submit_success';
-const INTERESTS = new Set(['odm-sample-evaluation','odm-pilot-evaluation','odm-production-feasibility','100hz-raw-ppg']);
+const INTERESTS = new Set(['odm-sample-evaluation','odm-pilot-evaluation','odm-production-feasibility','100hz-raw-ppg','sdk-api-evaluation']);
 export function isSyntheticOemEvent(input: { hostname: string; search: string; contactName?: string; email?: string }): boolean {
   return ['localhost','127.0.0.1'].includes(input.hostname) || new URLSearchParams(input.search).has('test_run') || /\[TEST|SYNTHETIC/i.test(input.contactName || '') || /@(?:[^@]+\.)?example\.(?:invalid|com|org|net)$|\.(?:invalid|test|localhost|example)$/i.test(input.email || '');
 }

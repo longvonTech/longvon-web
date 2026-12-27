@@ -1,3 +1,4 @@
+import { BuyerActions } from '../../components/BuyerActions';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { OrganizationSchema, WebSiteSchema } from '../../components/StructuredData';
@@ -67,47 +68,11 @@ export default function EnglishHomePage() {
             <p style={{ fontSize: 18, color: '#D1D5DB', lineHeight: 1.75, maxWidth: 720, marginBottom: 28 }}>
               {ENTITY_STATEMENT_EN} {BRAND_RELATION_EN}
             </p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-              <Link
-                href="/en/smart-ring-oem-odm"
-                style={{
-                  padding: '14px 24px',
-                  background: '#2563EB',
-                  color: '#fff',
-                  borderRadius: 980,
-                  fontWeight: 600,
-                  fontSize: 15,
-                }}
-              >
-                OEM / ODM Services
-              </Link>
-              <Link
-                href="/en/company/longvon"
-                style={{
-                  padding: '14px 24px',
-                  background: 'rgba(255,255,255,0.08)',
-                  color: '#fff',
-                  borderRadius: 980,
-                  fontWeight: 600,
-                  fontSize: 15,
-                  border: '1px solid rgba(255,255,255,0.15)',
-                }}
-              >
-                About LONGVON
-              </Link>
-              <Link
-                href="/en/products/ring1c"
-                style={{
-                  padding: '14px 24px',
-                  background: 'transparent',
-                  color: '#93C5FD',
-                  borderRadius: 980,
-                  fontWeight: 600,
-                  fontSize: 15,
-                }}
-              >
-                MATEYOU Ring1C →
-              </Link>
+            <BuyerActions dark />
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 20px', marginTop: 22, color: '#BFDBFE', fontSize: 15 }}>
+              <Link href="/en/smart-ring-oem-odm">OEM / ODM Services</Link>
+              <Link href="/en/products/ring1c">MATEYOU Ring1C →</Link>
+              <Link href="/en/company/longvon">About LONGVON</Link>
             </div>
           </div>
         </section>

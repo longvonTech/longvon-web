@@ -1,3 +1,4 @@
+import { BuyerActions } from '../../../components/BuyerActions';
 import { OEM_JOURNEY_COPY, oemJourneyPath } from '../../../lib/oem-journey';
 import { RAW_PPG_COPY, rawPpgSectionPath } from '../../../lib/raw-ppg';
 import type { Metadata } from 'next';
@@ -61,6 +62,7 @@ export default function EnHealthcareSolutionsPage() {
       ]}
       h1="Healthcare Smart Ring Solutions"
       lead={`${IDENTITY_EN} ${POSITIONING_EN} ${BRAND_LINE_EN}`}
+      heroActions={<BuyerActions />}
       faqs={FAQS}
     >
       <h2 style={h2}>Capabilities for healthcare buyers</h2>

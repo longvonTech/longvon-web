@@ -34,6 +34,7 @@ async function checkInitialMetadata() {
 
 (async()=>{const browser=await chromium.launch({headless:true,...(process.env.GEO_CHROME_EXECUTABLE?{executablePath:process.env.GEO_CHROME_EXECUTABLE}:{})});const report={startedAt:new Date().toISOString(),scope:'local built candidate, synthetic intercepted POST only',productionPosts:0,tests:[],internalLinks:[],errors:[]},checked=new Set();try{
  report.initialMetadata = await checkInitialMetadata();
+ report.buyerActions = await require('./buyer-actions-browser.cjs')(browser, base, dir);
  const sdkPath = '/en/smart-ring-sdk-api';
  const sdkUrl = 'https://www.longvon.com' + sdkPath;
  const directory = await fetch(base + '/llms.txt');

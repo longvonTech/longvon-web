@@ -5,6 +5,7 @@ import { usePathname, useSearchParams } from 'next/navigation';
 import { submitPartnerLead, type CooperationType } from '../lib/partner-api';
 import { captureLeadAttribution, readLeadAttribution } from '../lib/lead-attribution';
 import { isValidLeadPhone, normalizeLeadPhone, buildLeadKeyword } from '@mateyou/lead-contract';
+import { rfqPhoneForSubmission } from '../lib/rfq-phone';
 import { leadSubmissionError } from '../lib/lead-errors';
 import { recordOemConversion } from '../lib/oem-conversion';
 import type { SiteLocale } from '../lib/i18n-routes';
@@ -284,7 +285,8 @@ export function OemRfqForm({ locale = 'zh' }: Props) {
       return;
     }
 
-    if (!isValidLeadPhone(phone)) {
+    const submittedPhone = locale === 'en' ? rfqPhoneForSubmission(phone) : phone;
+    if (!isValidLeadPhone(submittedPhone)) {
       setFieldError(t.phoneInvalid);
       return;
     }
@@ -316,7 +318,7 @@ export function OemRfqForm({ locale = 'zh' }: Props) {
       await submitPartnerLead({
         companyName: companyName.trim() || undefined,
         contactName: contactName.trim(),
-        phone: normalizeLeadPhone(phone),
+        phone: normalizeLeadPhone(submittedPhone),
         email: email.trim(),
         cooperationType,
         remark: remark || undefined,

@@ -19,7 +19,7 @@
     },
     {
       "path": "apps/web/app/en/smart-ring-oem-odm/page.tsx",
-      "sha256": "0cf67332afbd939f87ec9a516490eba51a1d9d00c4d36724116f41055e645535"
+      "sha256": "714e634b191689b0eeac635b5d7ab9704928b9a811e52c4030c9c9a831355f78"
     },
     {
       "path": "apps/web/app/smart-ring-oem-odm/page.tsx",
@@ -27,7 +27,7 @@
     },
     {
       "path": "apps/web/components/OemRfqForm.tsx",
-      "sha256": "22010e41d7b14045b83689d2b2c5e8539fd70a06bb546949179b1a5decd2e9a0"
+      "sha256": "7f502cb11830e42cf31ca802ca09993439cebdfc135c76159df1a5fea2894718"
     },
     {
       "path": "apps/web/lib/lead-attribution.ts",

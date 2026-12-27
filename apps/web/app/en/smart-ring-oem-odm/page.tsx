@@ -1,3 +1,4 @@
+import { BuyerActions } from '../../../components/BuyerActions';
 import { OemJourneySection } from '../../../components/OemJourneySection';
 import { OEM_JOURNEY_COPY } from '../../../lib/oem-journey';
 import { RAW_PPG_COPY, rawPpgSectionPath } from '../../../lib/raw-ppg';
@@ -77,6 +78,7 @@ export default function EnOemOdmPage() {
         ]}
         h1="Smart Ring OEM & ODM Services"
         lead={`${IDENTITY_EN} ${POSITIONING_EN} ${BRAND_LINE_EN}`}
+        heroActions={<BuyerActions />}
         faqs={[...FAQS, ...OEM_JOURNEY_COPY.en.faqs]}
       >
       <h2 style={h2}>Who is LONGVON</h2>

@@ -1,3 +1,4 @@
+import { BuyerActions } from '../../../components/BuyerActions';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { GeoPageLayout, h2, p, ul } from '../../../components/GeoPageLayout';
@@ -53,6 +54,7 @@ export default function EnSolutionProviderPage() {
       ]}
       h1="Smart Ring Technology Solution Provider"
       lead={`${IDENTITY_EN} ${POSITIONING_EN} ${BRAND_LINE_EN}`}
+      heroActions={<BuyerActions />}
       faqs={FAQS}
     >
       <h2 style={h2}>Solution-provider positioning</h2>

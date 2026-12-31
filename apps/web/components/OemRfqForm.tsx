@@ -8,6 +8,7 @@ import { isValidLeadPhone, normalizeLeadPhone, buildLeadKeyword } from '@mateyou
 import { rfqPhoneForSubmission } from '../lib/rfq-phone';
 import { leadSubmissionError } from '../lib/lead-errors';
 import { recordOemConversion } from '../lib/oem-conversion';
+import { SAMPLE_OPTIONS, sampleModelLabel } from '../lib/evaluation-samples';
 import type { SiteLocale } from '../lib/i18n-routes';
 
 interface Props {
@@ -241,7 +242,7 @@ export function OemRfqForm({ locale = 'zh' }: Props) {
   const [timeline, setTimeline] = useState('');
   const [message, setMessage] = useState('');
   const [honeypot, setHoneypot] = useState('');
-  const [modelUseCase, setModelUseCase] = useState('');
+  const [modelUseCase, setModelUseCase] = useState(() => searchParams.get('keyword') === 'odm-sample-evaluation' ? sampleModelLabel(searchParams.get('model')) : '');
   const [quantityPlan, setQuantityPlan] = useState('');
   const startedRef = useRef(false);
   const [state, setState] = useState<SubmitState>('idle');
@@ -436,18 +437,27 @@ export function OemRfqForm({ locale = 'zh' }: Props) {
       </fieldset>
 
       {quickSample ? (
+        <>
         <label style={labelStyle}>
-          Quantity, shipping country and what you want to test (optional)
+          Evaluation model (optional)
+          <select name="sampleModel" value={modelUseCase} onChange={(e) => setModelUseCase(e.target.value)} style={inputStyle}>
+            <option value="">Not decided / recommend a model</option>
+            {SAMPLE_OPTIONS.map(option => <option key={option.id} value={option.label}>{option.label}</option>)}
+          </select>
+        </label>
+        <label style={labelStyle}>
+          Quantity, shipping country, size/finish and what you want to test (optional)
           <textarea
             name="message"
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            placeholder="For example: 2 rings, shipping to Germany, to evaluate SDK integration"
+            placeholder="For example: 2 rings, US 8 and US 10, black, shipping to Germany, SDK evaluation"
             maxLength={1000}
             rows={3}
             style={{ ...inputStyle, resize: 'vertical' }}
           />
         </label>
+        </>
       ) : (
         <>
           <fieldset style={fieldsetStyle}>

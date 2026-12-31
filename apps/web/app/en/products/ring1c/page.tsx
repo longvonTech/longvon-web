@@ -1,4 +1,5 @@
-import { OEM_JOURNEY_COPY, oemJourneyPath, oemJourneyRfqHref } from '../../../../lib/oem-journey';
+import { developerCenterHref, sampleRequestHref } from '../../../../lib/evaluation-samples';
+import { OEM_JOURNEY_COPY, oemJourneyPath } from '../../../../lib/oem-journey';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getSiteUrl } from '../../../../lib/site';
@@ -86,7 +87,7 @@ export default function EnglishRing1cPage() {
         </h1>
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px 18px', marginBottom: 24 }}>
           <Link
-            href={`${oemJourneyRfqHref('en')}&sample=quick#oem-rfq`}
+            href={sampleRequestHref('en', 'ring1c')}
             data-procurement-cta="ring1c-sample"
             aria-describedby="ring1c-sample-fields"
             style={{
@@ -103,9 +104,10 @@ export default function EnglishRing1cPage() {
             Request Ring1C sample pricing
           </Link>
           <p id="ring1c-sample-fields" style={{ margin: 0, maxWidth: 360, fontSize: 14, lineHeight: 1.5, color: '#4B5563' }}>
-            All you need is your name, business email and phone or WhatsApp number.
+            All you need is your name, business email and phone or WhatsApp number. Ring1C is preselected; add your preferred quantity, destination, size and finish if known.
           </p>
         </div>
+        <p style={{fontSize:14, margin:'0 0 18px'}}><Link href={developerCenterHref('en')} style={{color:'#1D4ED8',fontWeight:600}}>Explore SDK & demos →</Link>{' · '}<Link href={developerCenterHref('en','evaluation-samples')} style={{color:'#1D4ED8',fontWeight:600}}>Compare evaluation samples →</Link></p>
         <p style={{ fontSize: 18, color: '#1F2937', lineHeight: 1.75, marginBottom: 24, maxWidth: 820 }}>
           MATEYOU Ring1C is a smart ring reference product designed and manufactured by {LEGAL_NAME_EN}{' '}
           (LONGVON). It is a consumer health-monitoring wearable—not a medical device—with {TOTAL_HEALTH_METRICS}{' '}

@@ -33,8 +33,8 @@ export function BuyerActions({ dark = false }: { dark?: boolean }) {
       </div>
       <p style={{ margin: '12px 0 0', fontSize: 14, lineHeight: 1.5, color: dark ? '#D1D5DB' : '#475569' }}>
         Approved SDK and API access is free within the agreed scope during sample testing.{' '}
-        <Link href="/en/smart-ring-sdk-api" style={{ textDecoration: 'underline', color: 'inherit' }}>
-          Check integration options
+        <Link href="/en/smart-ring-sdk-api#developer-resources" style={{ textDecoration: 'underline', color: 'inherit' }}>
+          Explore SDK & demos →
         </Link>
       </p>
     </div>

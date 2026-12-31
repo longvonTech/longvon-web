@@ -53,7 +53,7 @@ export const PROCUREMENT_COPY = {
     licensingTitle: 'Separate the cooperation components',
     licensing: ['SDK: device connectivity and data pathways.', 'Algorithm licensing: authorized metrics and models.', 'Technical support: agreed integration windows.', 'Cloud services: cloud algorithms and data APIs, separately scoped and priced under the cooperation model.'],
     evaluationTitle: 'Technical Evaluation',
-    evaluationIntro: 'For raw-signal research or product integration, describe what your team needs to evaluate before choosing a data or cloud pathway. No public self-serve SDK, universal compatibility list, packet specification, price or delivery date is offered here.',
+    evaluationIntro: 'For raw-signal research or product integration, describe what your team needs to evaluate before choosing a data or cloud pathway. Public SDK resources are available above, but no public self-serve access key, universal compatibility list, packet specification, price or delivery date is offered here.',
     navigation: 'Technical modules',
   },
   zh: {
@@ -101,7 +101,7 @@ export const PROCUREMENT_COPY = {
     licensingTitle: '区分不同合作组成',
     licensing: ['SDK：设备连接与数据通路。', '算法授权：获授权指标与模型。', '技术支持：约定的集成支持窗口。', '云服务：云端算法与数据接口，范围及费用按合作模式单独约定。'],
     evaluationTitle: '技术评估',
-    evaluationIntro: '面向原始信号研究或产品集成，先说明团队需要评估的内容，再选择数据或云端路径。本页不提供公开自助 SDK、通用兼容清单、数据包规格、价格或交期承诺。',
+    evaluationIntro: '面向原始信号研究或产品集成，先说明团队需要评估的内容，再选择数据或云端路径。本页可查看公开 SDK 资料，但不提供公开自助访问 Key、通用兼容清单、数据包规格、价格或交期承诺。',
     navigation: '技术模块导航',
   },
 } as const;

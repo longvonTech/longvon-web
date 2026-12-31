@@ -35,6 +35,7 @@ async function checkInitialMetadata() {
 (async()=>{const browser=await chromium.launch({headless:true,...(process.env.GEO_CHROME_EXECUTABLE?{executablePath:process.env.GEO_CHROME_EXECUTABLE}:{})});const report={startedAt:new Date().toISOString(),scope:'local built candidate, synthetic intercepted POST only',productionPosts:0,tests:[],internalLinks:[],errors:[]},checked=new Set();try{
  report.initialMetadata = await checkInitialMetadata();
  report.buyerActions = await require('./buyer-actions-browser.cjs')(browser, base, dir);
+ report.developerResources = await require('./developer-resources-browser.cjs')(browser, base, dir);
  const sdkPath = '/en/smart-ring-sdk-api';
  const sdkUrl = 'https://www.longvon.com' + sdkPath;
  const directory = await fetch(base + '/llms.txt');
@@ -54,8 +55,8 @@ async function checkInitialMetadata() {
    ['technology', 'Apply for SDK or API access', '?keyword=sdk-api-evaluation#oem-rfq', true],
    ['technology', 'Request sample pricing', '?keyword=odm-sample-evaluation&sample=quick#oem-rfq', false],
    ['sdk-api', 'Request sample pricing', '?keyword=odm-sample-evaluation&sample=quick#oem-rfq', true],
-   ['products/ring1c', 'Request Ring1C sample pricing', '?keyword=odm-sample-evaluation&sample=quick#oem-rfq', false],
-   ['products/ring1c', 'Request Ring1C sample pricing', '?keyword=odm-sample-evaluation&sample=quick#oem-rfq', true],
+   ['products/ring1c', 'Request Ring1C sample pricing', '?keyword=odm-sample-evaluation&sample=quick&model=ring1c#oem-rfq', false],
+   ['products/ring1c', 'Request Ring1C sample pricing', '?keyword=odm-sample-evaluation&sample=quick&model=ring1c#oem-rfq', true],
  ]) {
    const viewport = mobile ? {width:390,height:844} : {width:1280,height:720};
    const ctx = await browser.newContext({viewport});
@@ -99,6 +100,7 @@ async function checkInitialMetadata() {
      if (isRing1c) {
        assert.deepEqual(await form.locator('[required]').evaluateAll(fields => fields.map(f => f.name)), ['contactName','email','phone']);
        assert.ok(await form.getByRole('button', {name:'Send sample request'}).isEnabled());
+       assert.equal(await form.locator('[name=sampleModel]').inputValue(), 'Ring1C');
      }
      if (isRing1c || viaSdk) {
        await page.waitForFunction(() => {
@@ -132,7 +134,7 @@ assert.equal(await page.locator('h1').count(),1);
   const schemas=await page.locator('script[type="application/ld+json"]').evaluateAll(xs=>xs.map(x=>JSON.parse(x.textContent))),faq=schemas.filter(x=>x['@type']==='FAQPage');assert.equal(faq.length,1);assert.ok(schemas.some(x=>x['@type']==='BreadcrumbList'));assert.equal(faq[0].mainEntity.length,kind==='sdk'?10:3);
   for(const q of faq[0].mainEntity){assert.ok(await page.getByRole('heading',{name:q.name,exact:true}).isVisible());assert.ok(await page.getByText(q.acceptedAnswer.text,{exact:true}).first().isVisible())}
   if(kind==='sdk'){
-   assert.deepEqual(await page.locator('article>section').evaluateAll(xs=>xs.map(x=>x.id)),['100hz-raw-ppg','smart-ring-sdk','cloud-health-algorithms','cloud-api-integration','technical-evaluation']);
+   assert.deepEqual(await page.locator('article>section').evaluateAll(xs=>xs.map(x=>x.id)),['developer-resources','evaluation-samples','100hz-raw-ppg','smart-ring-sdk','cloud-health-algorithms','cloud-api-integration','technical-evaluation']);
    assert.equal(await page.locator('article nav a').count(),5);await page.locator('article nav a[href="#technical-evaluation"]').click();assert.ok(await page.locator('#technical-evaluation').isVisible());
   }else{const text=await page.locator('[data-oem-moq]').innerText();assert.match(text,/Ring1/);assert.match(text,/Ring1C/);assert.match(text,/1,000/);assert.match(text,/ODM/);assert.ok(!/\b500\b/.test(await page.locator('article').innerText()));assert.equal(await page.locator('article dl>div').count(),7)}
   const hrefs=await page.locator('article a').evaluateAll(xs=>xs.map(x=>x.getAttribute('href')));
@@ -158,7 +160,9 @@ assert.equal(await page.locator('h1').count(),1);
     const sample = page.locator('#oem-rfq form');
     await sample.getByRole('heading', { name: 'Request smart ring sample pricing' }).waitFor();
     assert.deepEqual(await sample.locator('input[required]').evaluateAll(inputs => inputs.map(input => input.name)), ['contactName', 'email', 'phone']);
-    assert.equal(await sample.locator('select').count(), 0);
+    assert.equal(await sample.locator('select').count(), 1);
+    assert.equal(await sample.locator('[name=sampleModel]').inputValue(), '');
+    assert.equal(await sample.locator('[name=sampleModel]').getAttribute('required'), null);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await sample.locator('[name="contactName"]').fill('[TEST SYNTHETIC SAMPLE]');
     await sample.locator('[name="email"]').fill('sample@example.invalid');

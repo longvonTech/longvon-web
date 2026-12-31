@@ -1,3 +1,5 @@
+import { DeveloperResources } from '../../components/DeveloperResources';
+import { sampleRequestHref } from '../../lib/evaluation-samples';
 import { SdkIntegrationModules } from '../../components/SdkIntegrationModules';
 import { PROCUREMENT_COPY, technicalEvaluationRfqHref } from '../../lib/procurement-pages';
 import { OEM_JOURNEY_COPY, oemJourneyPath } from '../../lib/oem-journey';
@@ -39,8 +41,8 @@ export const metadata: Metadata = {
 
 const FAQS = [
   {
-    question: '是否提供公开自助 SDK 下载？',
-    answer: '否。SDK 与云端 API 在 OEM/ODM 或技术合作项目中开通，范围按项目约定。',
+    question: '可以先查看 SDK 资料吗？',
+    answer: '可以查看本页公开的 Android、iOS SDK 与示例工程；实际设备访问、测试 Key、云端 API 及商用权限仍须按项目确认。',
   },
   {
     question: '是否可获取 100Hz PPG 原始数据？',
@@ -78,8 +80,9 @@ export default function ZhSmartRingSdkApiPage() {
       h1={PROCUREMENT_COPY.zh.sdkH1}
       lead={PROCUREMENT_COPY.zh.sdkLead}
       faqs={[...FAQS, ...RAW_PPG_COPY.zh.faqs]}
-      heroActions={<p style={{ marginTop: 24 }}><Link href={technicalEvaluationRfqHref('zh')} data-procurement-cta="sdk-hero" style={{ display: 'inline-block', padding: '12px 20px', background: '#1D4ED8', color: '#fff', borderRadius: 8, fontWeight: 600 }}>{PROCUREMENT_COPY.zh.technicalCta}</Link></p>}
+      heroActions={<p style={{ marginTop: 24, display: 'flex', gap: 12, flexWrap: 'wrap' }}><Link href={technicalEvaluationRfqHref('zh')} data-procurement-cta="sdk-hero" style={{ display: 'inline-block', padding: '12px 20px', background: '#1D4ED8', color: '#fff', borderRadius: 8, fontWeight: 600 }}>{PROCUREMENT_COPY.zh.technicalCta}</Link><Link href={sampleRequestHref('zh')} style={{ display: 'inline-block', padding: '12px 20px', border: '1px solid #1D4ED8', color: '#1D4ED8', borderRadius: 8, fontWeight: 600 }}>申请样品报价</Link></p>}
     >
+      <DeveloperResources locale="zh" />
       <nav aria-label={PROCUREMENT_COPY.zh.navigation} style={{ display: 'flex', flexWrap: 'wrap', gap: 16, marginBottom: 28 }}>
         {[['100hz-raw-ppg', RAW_PPG_COPY.zh.title], ['smart-ring-sdk', PROCUREMENT_COPY.zh.sdkTitle], ['cloud-health-algorithms', PROCUREMENT_COPY.zh.cloudTitle], ['cloud-api-integration', PROCUREMENT_COPY.zh.apiTitle], ['technical-evaluation', PROCUREMENT_COPY.zh.evaluationTitle]].map(([id, title]) => <a key={id} href={`#${id}`} style={{ color: '#1D4ED8', textDecoration: 'underline' }}>{title}</a>)}
       </nav>

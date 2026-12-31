@@ -39,6 +39,10 @@ export function HeroSection() {
           <Link href="/partner" style={{ padding:'15px 36px', background:'#fff', color:'#1D1D1F', borderRadius:980, fontSize:16, fontWeight:700 }}>了解合作方案</Link>
           <Link href="/products/ring1c" style={{ padding:'15px 36px', background:'rgba(255,255,255,0.12)', color:'#fff', borderRadius:980, fontSize:16, fontWeight:600, border:'1px solid rgba(255,255,255,0.3)' }}>产品详情</Link>
         </div>
+        <div style={{display:'flex', flexWrap:'wrap', gap:'12px 20px', marginBottom:24}}>
+          <Link href="/smart-ring-sdk-api#developer-resources" style={{color:'#BFDBFE', fontWeight:700}}>查看 SDK 与示例 →</Link>
+          <Link href="/smart-ring-sdk-api#evaluation-samples" style={{color:'#BFDBFE', fontWeight:700}}>申请评估样机 →</Link>
+        </div>
         {/* 配色切换器 — 横排，按钮下方 */}
         <div style={{ display:'flex', alignItems:'center', gap:12 }}>
           <span style={{ fontSize:12, color:'rgba(255,255,255,0.45)' }}>配色</span>

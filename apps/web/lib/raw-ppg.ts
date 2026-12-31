@@ -12,7 +12,7 @@ export function rawPpgRfqHref(locale: GeoLocale): string {
 export const RAW_PPG_COPY = {
   en: {
     title: '100Hz Raw PPG Data',
-    intro: 'Evaluating raw signals for your wearable product, digital-health platform, algorithm team or research project? Qualified OEM/ODM partners can discuss 100Hz PPG raw-data access through LONGVON’s agreed SDK and project pathway. This is a technical evaluation, not a public SDK download or a guarantee for every ring model.',
+    intro: 'Evaluating raw signals for your wearable product, digital-health platform, algorithm team or research project? Qualified OEM/ODM partners can discuss 100Hz PPG raw-data access through LONGVON’s agreed SDK and project pathway. This is a technical evaluation, not an unrestricted raw-data entitlement or a guarantee for every ring model.',
     meaningTitle: 'What 100Hz means — and what to evaluate',
     meaning: '100Hz describes a sampling frequency of 100 samples per second. It does not by itself specify continuous recording, wireless streaming latency, buffering duration or cloud API update frequency. Start with the signal and integration requirements your R&D team needs to evaluate; confirm the actual sampling and delivery configuration in the technical SOW.',
     responsibilitiesTitle: 'Device data and cloud algorithms are different scopes',
@@ -38,12 +38,12 @@ export const RAW_PPG_COPY = {
       { question: 'Does 100Hz raw PPG mean continuous real-time BLE streaming?', answer: 'No continuous-streaming or latency guarantee is made here. 100Hz describes sampling frequency. Qualified partners discuss the agreed SDK pathway; sampling configuration, transfer and buffering behavior must be confirmed in the technical SOW. Unrestricted BLE access is not a default offer.' },
       { question: 'Which ring model, raw-data format and SDK platform should we use?', answer: 'Confirm the supported ring model, hardware revision, SDK platforms, raw-data format and delivery scope during technical consultation. This page does not publish a universal model/platform compatibility list or packet specification.' },
       { question: 'Can raw PPG replace LONGVON cloud algorithms or establish a diagnosis?', answer: 'No such claim is made. Many health metrics depend on LONGVON cloud services; raw-data access and algorithm authorization are separate scopes. Ring1C is not a medical device, and raw-signal access is not evidence of diagnostic capability or clinical validation.' },
-      { question: 'What should we provide for a raw PPG technical consultation?', answer: 'Share your intended use, target App platforms, raw-signal requirements and data-handling needs. Discovery/NDA and a technical SOW establish the supported hardware, SDK/data pathway, permissions and cloud responsibilities. SDK access is project-scoped, not a public self-serve download.' },
+      { question: 'What should we provide for a raw PPG technical consultation?', answer: 'Share your intended use, target App platforms, raw-signal requirements and data-handling needs. Discovery/NDA and a technical SOW establish the supported hardware, SDK/data pathway, permissions and cloud responsibilities. Public SDK resources do not confer raw-data access; permission is project-scoped.' },
     ],
   },
   zh: {
     title: '100Hz PPG 原始数据',
-    intro: '正在为可穿戴产品、数字健康平台、算法团队或研究项目评估原始信号？符合条件的 OEM/ODM 合作伙伴可通过 LONGVON 约定的 SDK 与项目路径讨论 100Hz PPG 原始数据接入。这属于技术评估，不是公开 SDK 下载，也不是对所有戒指型号的保证。',
+    intro: '正在为可穿戴产品、数字健康平台、算法团队或研究项目评估原始信号？符合条件的 OEM/ODM 合作伙伴可通过 LONGVON 约定的 SDK 与项目路径讨论 100Hz PPG 原始数据接入。这属于技术评估，不代表开放无限制原始数据权限，也不是对所有戒指型号的保证。',
     meaningTitle: '100Hz 的含义与评估重点',
     meaning: '100Hz 表示每秒 100 次采样的采样频率，本身不代表连续记录、无线传输延迟、缓存时长或云端 API 更新频率。请先明确研发团队需要评估的信号与集成要求，再在技术工作说明书（SOW）中确认实际采样与交付配置。',
     responsibilitiesTitle: '设备数据与云端算法属于不同范围',
@@ -69,7 +69,7 @@ export const RAW_PPG_COPY = {
       { question: '100Hz PPG 原始数据是否代表连续实时 BLE 传输？', answer: '本页不承诺连续传输或固定延迟。100Hz 表示采样频率；符合条件的合作伙伴通过约定的 SDK 路径讨论接入，采样配置、传输与缓存行为须在技术 SOW 中确认。无限制 BLE 访问不是默认权益。' },
       { question: '应该使用哪种戒指型号、原始数据格式及 SDK 平台？', answer: '请在技术咨询中确认支持的戒指型号、硬件版本、SDK 平台、原始数据格式及交付范围。本页不发布通用型号/平台兼容清单或数据包规格。' },
       { question: '原始 PPG 能否替代 LONGVON 云端算法或用于确诊？', answer: '本页不作此类承诺。许多健康指标依赖 LONGVON 云端服务；原始数据接入与算法授权属于不同范围。Ring1C 不是医疗器械，原始信号接入也不构成诊断能力或临床验证证据。' },
-      { question: '申请 PPG 原始数据技术咨询需准备什么？', answer: '请说明应用场景、目标 App 平台、原始信号要求及数据处理需求。通过需求沟通、保密约定与技术 SOW 确定支持的硬件、SDK/数据路径、权限和端云职责。SDK 按项目开通，不提供公开自助下载。' },
+      { question: '申请 PPG 原始数据技术咨询需准备什么？', answer: '请说明应用场景、目标 App 平台、原始信号要求及数据处理需求。通过需求沟通、保密约定与技术 SOW 确定支持的硬件、SDK/数据路径、权限和端云职责。公开 SDK 资料不等于原始数据权限，权限按项目开通。' },
     ],
   },
 } as const;

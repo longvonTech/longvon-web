@@ -1,3 +1,4 @@
+import { DeveloperResources } from '../../../components/DeveloperResources';
 import { SdkIntegrationModules } from '../../../components/SdkIntegrationModules';
 import { PROCUREMENT_COPY, technicalEvaluationRfqHref } from '../../../lib/procurement-pages';
 import { OEM_JOURNEY_COPY, oemJourneyPath, oemJourneyRfqHref } from '../../../lib/oem-journey';
@@ -103,6 +104,7 @@ export default function EnSmartRingSdkApiPage() {
         </div>
       }
     >
+      <DeveloperResources locale="en" />
       <aside
         aria-labelledby="project-fit"
         style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: 12, padding: 20, marginBottom: 28 }}

@@ -1,3 +1,4 @@
+import { developerCenterHref, sampleRequestHref } from '../../../lib/evaluation-samples';
 import { OEM_JOURNEY_COPY, oemJourneyPath } from '../../../lib/oem-journey';
 export const dynamic = 'force-dynamic';
 import type { Metadata } from 'next';
@@ -164,6 +165,11 @@ export default function Ring1CPage() {
           >
             MATEYOU Ring1C 智能戒指
           </h1>
+          <div style={{display:'flex', flexWrap:'wrap', gap:12, margin:'0 0 20px'}}>
+            <Link href={sampleRequestHref('zh','ring1c')} style={{background:'#1D4ED8',color:'#fff',padding:'12px 18px',borderRadius:8,fontWeight:600}}>申请 Ring1C 样品报价</Link>
+            <Link href={developerCenterHref('zh')} style={{color:'#BFDBFE',padding:'12px 0',fontWeight:600}}>查看 SDK 与示例 →</Link>
+            <Link href={developerCenterHref('zh','evaluation-samples')} style={{color:'#BFDBFE',padding:'12px 0',fontWeight:600}}>比较评估样机 →</Link>
+          </div>
           <p
             style={{
               fontSize: 'clamp(16px, 2.2vw, 19px)',

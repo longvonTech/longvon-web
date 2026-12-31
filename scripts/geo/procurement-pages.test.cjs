@@ -35,3 +35,19 @@ test('both locales define seven capabilities and separate SDK/algorithm/support/
 test('no new numbers, pricing, medical approvals or firmware-source deliverables in procurement copy',()=>{const s=JSON.stringify(m.PROCUREMENT_COPY);assert.ok(!/\b500\b|\$\d|USD\s*\d|\d+\s*(?:ms|hours?|nm|bytes?)\b|FDA[- ]approved|firmware source code included|固件源码交付/i.test(s));for(const l of ['en','zh']){const c=m.PROCUREMENT_COPY[l];assert.match(c.evaluationIntro,/no public self-serve|不提供公开自助/i);assert.match(c.apiBody,/separate scopes|不同范围/);assert.match(c.healthBoundary,/not a medical device|不是医疗器械/)}});
 test('existing pilot summaries do not contradict scoped public standard OEM policy',()=>{for(const l of ['EN','ZH']){const text=JSON.stringify(commercial['COOPERATION_MODES_'+l]);assert.ok(!/does not publish fixed MOQ|不公布固定 MOQ|\b500\b/.test(text));assert.match(text,/ODM/);assert.match(text,/project|项目/)}});
 test('protected page, RFQ, attribution, OEM policy, URL redirects and Prisma sources match applicable baseline',()=>{const crypto=require('node:crypto'),manifest=require('./procurement-protected-files.json');for(const e of manifest.files)assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,e.path))).digest('hex'),e.sha256,e.path)});
+
+test('evaluation options only prefill validated model interest and preserve locale without creating attribution',()=>{
+ const e=load('apps/web/lib/evaluation-samples.ts');
+ assert.deepEqual(e.SAMPLE_OPTIONS.map(x=>x.id).join(','),'ring1c,ring1,both');
+ assert.equal(e.sampleModelLabel('both'),'Ring1 + Ring1C');
+ assert.equal(e.sampleModelLabel('<script>'),'');
+ for(const locale of ['en','zh']) for(const {id} of e.SAMPLE_OPTIONS){
+  const u=new URL(e.sampleRequestHref(locale,id),'https://www.longvon.com');
+  assert.equal(u.pathname,(locale==='en'?'/en':'')+'/partner/oem');
+  assert.equal(u.searchParams.get('keyword'),'odm-sample-evaluation');
+  assert.equal(u.searchParams.get('model'),id);
+  assert.equal(u.searchParams.get('sample'),locale==='en'?'quick':null);
+  assert.equal(u.hash,'#oem-rfq');
+  assert.equal([...u.searchParams.keys()].some(k=>k.startsWith('utm_')),false);
+ }
+});
